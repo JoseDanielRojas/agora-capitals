@@ -1,0 +1,6 @@
+# NNN · Feature name — Tasks
+
+Legend: `[ ]` todo · `[x]` done · `(P)` can run in parallel with the previous task.
+
+- [ ] **T-NNN.01** Title — *Done when:* …
+- [ ] **T-NNN.02** Title — *Done when:* …
