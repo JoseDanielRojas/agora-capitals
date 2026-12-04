@@ -1,0 +1,21 @@
+{
+  "name": "@agora/finance",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Capital and portfolio math: allocation, rebalance, diversification, stress test (spec 007). Pure TypeScript, no framework imports.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@agora/config": "workspace:*",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

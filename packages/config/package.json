@@ -1,0 +1,29 @@
+{
+  "name": "@agora/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.next.json": "./tsconfig.next.json",
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/restricted-imports": "./eslint/restricted-imports.js",
+    "./prettier": "./prettier.js"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "16.4.0",
+    "typescript-eslint": "8.74.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "eslint": "9.39.5",
+    "vitest": "5.1.2"
+  }
+}

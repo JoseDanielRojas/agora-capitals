@@ -2,7 +2,7 @@
 
 Web platform for AGORA Capitals: a public **financial readiness diagnostic** (`/diagnostico`) that qualifies prospects, and a private, paid **client dashboard** (`/dashboard`) with the client's diagnostic, capital, portfolio, market data, a 3D "office" of agents, the community link and an education agent. An **admin panel** (`/admin`) lets Alejandro manage diagnostics, payments, client data, official market data and lessons.
 
-> Status: **pre-development**. This repository currently holds the architecture and the specs. Code is scaffolded by spec [`001-foundation`](specs/001-foundation/).
+> Status: **foundation in progress**. The monorepo, base schema, RLS tests and CI come from spec [`001-foundation`](specs/001-foundation/). Feature screens follow in specs 002+.
 
 ## Where to start
 
@@ -45,18 +45,42 @@ docs/                  Architecture, stack, security, ADRs, product brief
 specs/                 Spec-driven development: constitution + one folder per feature
 ```
 
-## Local development (after `001-foundation` lands)
+## Local development
+
+Prerequisites: Node 22 LTS (`.nvmrc`), pnpm 10 (`corepack enable`), Docker running.
+The Supabase CLI is a dev dependency, so use it through `pnpm exec supabase`.
 
 ```bash
 pnpm install
-supabase start              # local Postgres + Auth + Studio (Docker)
+pnpm exec supabase start                 # local Postgres + Auth + Studio (Docker)
 cp apps/web/.env.example apps/web/.env.local
-pnpm db:reset               # apply migrations + fake seed data
-pnpm dev                    # http://localhost:3000
-pnpm test                   # unit tests (Vitest)
-pnpm test:db                # RLS / pgTAP tests
-pnpm test:e2e               # Playwright
+pnpm exec supabase status -o env         # copy API_URL, ANON_KEY, SERVICE_ROLE_KEY into .env.local
+pnpm db:reset                            # apply migrations + fake seed data
+pnpm dev                                 # http://localhost:3000
 ```
+
+Checks (run before declaring a task done):
+
+```bash
+pnpm lint          # eslint + prettier
+pnpm typecheck
+pnpm test          # unit tests (Vitest)
+pnpm test:db       # RLS / pgTAP tests (needs supabase running)
+pnpm test:e2e      # Playwright (first time: pnpm --filter @agora/web exec playwright install chromium)
+pnpm db:types      # after any migration; commit the regenerated types
+```
+
+Local URLs: Studio http://127.0.0.1:54323 · emails (Mailpit) http://127.0.0.1:54324.
+
+Fake seed accounts (local only), password `agora-local-only-123`:
+`admin@example.test` (admin; enrol TOTP to reach `/admin`), `cliente.activo@example.test` (active),
+`cliente.pendiente@example.test` (pending payment).
+
+If `supabase start` cannot pull images from `ghcr.io` on your network, run it with
+`SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io` (CI does this).
+
+Account and environment setup (Supabase staging, Vercel, branch protection):
+[`docs/runbooks/accounts-setup.md`](docs/runbooks/accounts-setup.md).
 
 ## Team
 
