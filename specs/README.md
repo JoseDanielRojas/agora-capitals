@@ -28,7 +28,7 @@ Status: `Draft` → `Ready` (spec merged, reviewed) → `In progress` → `Done`
 
 | Spec | Feature | Owner | Depends on | Blocked by decision | Status |
 | --- | --- | --- | --- | --- | --- |
-| [001](001-foundation/) | Foundation: monorepo, CI, Supabase, auth wiring, base schema, theme | A + B | — | — | Draft |
+| [001](001-foundation/) | Foundation: monorepo, CI, Supabase, auth wiring, base schema, theme | A + B | — | — | In progress |
 | [002](002-diagnostic/) | Public diagnostic `/diagnostico` | A | 001 | D-01 (final rules), D-04 | Draft |
 | [003](003-accounts-access/) | Accounts, invites, access states, admin 2FA | B | 001, 002 (diagnostics table) | D-15 | Draft |
 | [004](004-payments/) | Payments and instant unlock | B | 003 | D-02, D-03 | Draft |

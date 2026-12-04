@@ -1,0 +1,21 @@
+{
+  "name": "@agora/diagnostic",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Diagnostic engine: question schema, answer validation, formulas and rule-based classifier (spec 002). Pure TypeScript, no framework imports.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@agora/config": "workspace:*",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
